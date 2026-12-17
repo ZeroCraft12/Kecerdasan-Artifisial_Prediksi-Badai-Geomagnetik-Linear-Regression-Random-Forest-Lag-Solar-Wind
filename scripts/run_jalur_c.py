@@ -77,7 +77,6 @@ def _sidik_berkas_dilindungi() -> dict[str, str]:
             AKAR_PROYEK / "scripts/fetch_and_parse_omni2.py",
             AKAR_PROYEK / "scripts/build_docs.py",
             AKAR_PROYEK / "notebooks/01_master_dst_forecasting_pipeline.ipynb",
-            AKAR_PROYEK / "notebooks/02_jalur_b_najwan.ipynb",
             AKAR_PROYEK / "konteks_projek_regresi_dst_solar_wind.md",
             AKAR_PROYEK / ".gitignore",
         ]
