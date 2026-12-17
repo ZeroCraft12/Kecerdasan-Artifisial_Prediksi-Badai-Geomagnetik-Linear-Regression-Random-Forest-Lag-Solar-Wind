@@ -147,20 +147,37 @@ KA_UAS/
 ├── scripts/
 │   ├── fetch_and_parse_omni2.py  # Unduh & parsing idempoten NASA SPDF OMNI2 (2015-2025)
 │   ├── run_pipeline.py           # Eksekusi end-to-end pipeline regresi Dst 1-6 jam
+│   ├── run_jalur_b.py            # Reproduksi Jalur B (pemodelan) tanpa menimpa artefak bersama
+│   ├── run_jalur_c.py            # Reproduksi Jalur C (evaluasi Test) dari prediksi serah terima Jalur B
+│   ├── export_demo_data.py       # Ekspor & validasi data JSON untuk demo presentasi interaktif
+│   ├── bundle_demo_html.py       # Bundling aset demo menjadi berkas HTML mandiri
 │   └── build_docs.py             # Generator Proposal & Pembagian Tugas (.docx + .pdf via Word COM)
+├── tests/                        # Suite unit test unittest (konfigurasi, data, model, evaluasi, skrip)
 ├── notebooks/
-│   └── master_dst_forecasting_pipeline.ipynb  # Notebook master tereksekusi penuh (0 galat)
+│   └── master_dst_forecasting_pipeline.ipynb  # Notebook master utuh (Jalur A, B, C) tereksekusi penuh (0 galat)
 ├── artifacts/
 │   ├── tables/               # 18 berkas CSV hasil audit, EDA, VIF, metrik, Bootstrap CI, & ablasi
 │   ├── figures/              # 8 berkas PNG resolusi 300 DPI (fig01 s.d. fig08)
-│   └── models/               # Model terlatih (.joblib) & standard_scaler.joblib
+│   ├── models/               # Model terlatih (.joblib) & standard_scaler.joblib
+│   ├── jalur_b/              # Model, prediksi, tabel, & audit reproduksi Jalur B
+│   └── jalur_c/              # Tabel evaluasi, grafik, & prediksi reproduksi Jalur C
 ├── docs/
 │   ├── diagrams/             # gambar1_arsitektur_multi_horizon & gambar2_diagram_alir (.drawio/.png)
 │   ├── proposal/             # Proposal_Project_Akhir_KA_Dst_Forecasting.{docx,pdf}
+│   ├── Laporan_Jalur_A_Fathan.md
+│   ├── Laporan_Jalur_B_Najwan.md
+│   ├── Laporan_Jalur_C_Irfan.md
+│   ├── demo_presentasi.html  # Demo interaktif mandiri (Explorer, Evaluasi, & Simulator)
 │   └── Pembagian_Tugas_Project_Akhir_KA.{docx,pdf}
 ├── konteks_projek_regresi_dst_solar_wind.md
+├── requirements.txt
 └── README.md
 ```
+
+Catatan integrasi artefak tambahan:
+* **Reproduksi per jalur:** Selain `scripts/run_pipeline.py` dan `notebooks/master_dst_forecasting_pipeline.ipynb` (notebook master utuh gabungan Jalur A, B, dan C), reproduksi terpisah tersedia melalui `scripts/run_jalur_b.py` (keluaran di `artifacts/jalur_b/`), `scripts/run_jalur_c.py` (keluaran di `artifacts/jalur_c/`), serta laporan masing-masing jalur (`docs/Laporan_Jalur_A_Fathan.md`, `docs/Laporan_Jalur_B_Najwan.md`, dan `docs/Laporan_Jalur_C_Irfan.md`).
+* **Verifikasi & dependensi:** Daftar dependensi terkunci berada di `requirements.txt` dan pengujian otomatis ditempatkan di `tests/`.
+* **Demo presentasi interaktif:** Skrip `scripts/export_demo_data.py` dan `scripts/bundle_demo_html.py` menghasilkan `docs/demo_presentasi.html` yang dapat dibuka langsung di browser secara luring untuk menelusuri studi kasus badai 2024, metrik evaluasi multi-horizon, serta simulasi prediksi interaktif.
 
 ---
 

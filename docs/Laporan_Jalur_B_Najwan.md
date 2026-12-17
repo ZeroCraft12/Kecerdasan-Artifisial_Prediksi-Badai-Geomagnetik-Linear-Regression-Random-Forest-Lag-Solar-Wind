@@ -93,7 +93,7 @@ Preprocessing A dipertahankan: interpolasi linear internal dapat memakai observa
 Dari root repositori, dalam lingkungan Python yang memiliki pip:
 
 ```bash
-python -m pip install -r requirements-jalur-b.txt
+python -m pip install -r requirements.txt
 python scripts/run_jalur_b.py
 ```
 

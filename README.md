@@ -32,7 +32,10 @@ KA_UAS/
 │   ├── run_pipeline.py           # Eksekusi end-to-end pipeline regresi Dst 1-6 jam
 │   ├── run_jalur_b.py            # Reproduksi Jalur B (pemodelan) tanpa menimpa artefak bersama
 │   ├── run_jalur_c.py            # Reproduksi Jalur C (evaluasi Test) dari prediksi serah terima Jalur B
+│   ├── export_demo_data.py       # Ekspor & validasi data JSON untuk demo presentasi interaktif
+│   ├── bundle_demo_html.py       # Bundling aset demo menjadi berkas HTML mandiri
 │   └── build_docs.py             # Generator Proposal & Pembagian Tugas (.docx + .pdf)
+├── tests/                        # Suite unit test unittest (konfigurasi, data, model, evaluasi, skrip)
 ├── notebooks/
 │   └── master_dst_forecasting_pipeline.ipynb  # Notebook master utuh (Jalur A, B, C) tereksekusi (0 galat)
 ├── artifacts/
@@ -44,10 +47,13 @@ KA_UAS/
 ├── docs/
 │   ├── diagrams/             # gambar1_arsitektur_multi_horizon & gambar2_diagram_alir (.drawio/.png)
 │   ├── proposal/             # Proposal_Project_Akhir_KA_Dst_Forecasting.{docx,pdf}
+│   ├── Laporan_Jalur_A_Fathan.md
 │   ├── Laporan_Jalur_B_Najwan.md
 │   ├── Laporan_Jalur_C_Irfan.md
+│   ├── demo_presentasi.html  # Demo interaktif mandiri (Explorer, Evaluasi, & Simulator)
 │   └── Pembagian_Tugas_Project_Akhir_KA.{docx,pdf}
 ├── konteks_projek_regresi_dst_solar_wind.md
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
@@ -99,6 +105,8 @@ Pastikan Python 3.10+ beserta pustaka `numpy`, `pandas`, `pyarrow`, `scikit-lear
    ```bash
    python scripts/build_docs.py
    ```
+5. **Membuka demo presentasi interaktif di browser:**
+   Buka langsung berkas [`docs/demo_presentasi.html`](docs/demo_presentasi.html) melalui browser web modern (klik dua kali berkas tersebut atau arahkan browser ke `file:///.../docs/demo_presentasi.html`; halaman ini mandiri tanpa koneksi internet/CDN). Jika peramban membatasi akses berkas lokal, jalankan server statis sementara dari root repositori (`python -m http.server 8000`) lalu buka `http://localhost:8000/docs/demo_presentasi.html`.
 
 ## Menjalankan Unit Test
 
@@ -110,12 +118,12 @@ python -m unittest discover -s tests -v
 
 Cakupan: kontrak 53/45 fitur, pembersihan nilai cacat NASA, split kronologis, jumlah baris bersih, metrik regresi, pemetaan horizon, VIF, deteksi jendela badai, Block Bootstrap deterministik, stratifikasi Gonzalez/Extreme, helper parsing OMNI2, dan pembanding tabel referensi.
 
-## Reproduksi Khusus Jalur B — Najwan Farhan Kusuma
+## Reproduksi Khusus Jalur B: Najwan Farhan Kusuma
 
-Gunakan [scripts/run_jalur_b.py](scripts/run_jalur_b.py) untuk menjalankan kembali fungsi asli tanpa menimpa data, kode `src`, notebook master, atau artefak bersama. Dependensi khusus tersedia di [requirements-jalur-b.txt](requirements-jalur-b.txt); scikit-learn `1.8.0` mengikuti versi model tersimpan.
+Gunakan [scripts/run_jalur_b.py](scripts/run_jalur_b.py) untuk menjalankan kembali fungsi asli tanpa menimpa data, kode `src`, notebook master, atau artefak bersama. Dependensi tersedia di [requirements.txt](requirements.txt); scikit-learn `1.8.0` mengikuti versi model tersimpan.
 
 ```bash
-python -m pip install -r requirements-jalur-b.txt
+python -m pip install -r requirements.txt
 python scripts/run_jalur_b.py
 ```
 
@@ -125,7 +133,7 @@ Pembahasan dan pemeriksaan hasil tersedia di [notebooks/master_dst_forecasting_p
 
 Reproduksi mempertahankan preprocessing asli milik Jalur A. Interpolasi linear internal dapat memakai observasi setelah waktu asal prediksi, dan `limit=6` dapat mengisi sebagian celah yang totalnya lebih panjang. Karena itu, keberhasilan reproduksi tidak membuktikan kausalitas operasional. Audit waktu juga mengikuti kode asli: median lima pengulangan pada batch Test penuh dinormalisasi per 1.000 sampel; pengukuran Persistence hanya mengembalikan array tersedia. Waktu dari eksekusi baru dicatat terpisah dari angka proposal.
 
-## Reproduksi Khusus Jalur C — Muhammad Irfan Pratama
+## Reproduksi Khusus Jalur C: Muhammad Irfan Pratama
 
 Gunakan [scripts/run_jalur_c.py](scripts/run_jalur_c.py) untuk menghitung ulang seluruh evaluasi Test Set tanpa menimpa data, kode `src`, notebook master, model, tabel, gambar, atau artefak bersama. Jalur C mengevaluasi **prediksi serah terima Jalur B** di [artifacts/jalur_b/predictions/](artifacts/jalur_b/predictions/), sehingga pelatihan model tidak diulang.
 

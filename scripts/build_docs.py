@@ -1559,9 +1559,9 @@ def bangun_docx_pembagian_tugas(data_tabel: Dict[str, pd.DataFrame]) -> None:
         [
             "Minggu 14-15 Awal (Handoff Data)",
             "Implementasi src/data_prep.py, ekspor tabel EDA/cleaning & VIF.",
-            "Penerimaan objek PreparedData, uji unit Persistence & Linear Regression.",
+            "Penerimaan objek DataSiap, uji unit Persistence & Linear Regression.",
             "Penyiapan skrip metrik evaluasi & deteksi 25 episode badai Test.",
-            "Kontrak PreparedData (53 fitur, 0 NaN, 60.844/17.227/17.317 baris).",
+            "Kontrak DataSiap (53 fitur, 0 NaN, 60.844/17.227/17.317 baris).",
         ],
         [
             "Minggu 15 (Progres Eksperimen)",
