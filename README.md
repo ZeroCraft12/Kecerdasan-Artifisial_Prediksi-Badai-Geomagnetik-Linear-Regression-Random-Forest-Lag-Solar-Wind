@@ -34,7 +34,7 @@ KA_UAS/
 │   ├── run_jalur_c.py            # Reproduksi Jalur C (evaluasi Test) dari prediksi serah terima Jalur B
 │   └── build_docs.py             # Generator Proposal & Pembagian Tugas (.docx + .pdf)
 ├── notebooks/
-│   └── 01_master_dst_forecasting_pipeline.ipynb  # Notebook master utuh (Jalur A, B, C) tereksekusi (0 galat)
+│   └── master_dst_forecasting_pipeline.ipynb  # Notebook master utuh (Jalur A, B, C) tereksekusi (0 galat)
 ├── artifacts/
 │   ├── tables/               # 18 berkas CSV (EDA, VIF, metrik, Bootstrap CI, ablasi, studi kasus)
 │   ├── figures/              # 8 grafik PNG 300 DPI (fig01 s.d. fig08)
@@ -93,7 +93,7 @@ Pastikan Python 3.10+ beserta pustaka `numpy`, `pandas`, `pyarrow`, `scikit-lear
    *(Gunakan `python scripts/run_pipeline.py --use-cached-rf` untuk mempercepat eksekusi ulang evaluasi & grafik memakai model Random Forest yang sudah tersimpan di `artifacts/models/`.)*
 3. **Menjalankan ulang Master Notebook secara non-interaktif:**
    ```bash
-   python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/01_master_dst_forecasting_pipeline.ipynb
+   python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/master_dst_forecasting_pipeline.ipynb
    ```
 4. **Membangun ulang dokumen Proposal dan Pembagian Tugas (`.docx` dan `.pdf`):**
    ```bash
@@ -121,7 +121,7 @@ python scripts/run_jalur_b.py
 
 Hasil ditempatkan di `artifacts/jalur_b/`: model, prediksi Validation/Test berindeks waktu UTC, tabel tuning/koefisien/importance/ablasi/efisiensi, perbandingan dengan CSV referensi, serta `run_summary.json` berisi versi pustaka dan pemeriksaan SHA-256 berkas bersama. Direktori hasil yang sudah ada tidak ditimpa; untuk eksekusi baru gunakan `python scripts/run_jalur_b.py --output-dir artifacts/jalur_b_ulangan`.
 
-Pembahasan dan pemeriksaan hasil tersedia di [notebooks/01_master_dst_forecasting_pipeline.ipynb](notebooks/01_master_dst_forecasting_pipeline.ipynb) (Bagian 3) dan [laporan Jalur B](docs/Laporan_Jalur_B_Najwan.md). Notebook menjalankan eksperimen jika belum ada hasil lengkap; jika sudah tersedia, hasil dibaca kembali. Grid tetap 48 percobaan (16 kombinasi pada h=1,3,6), model final RF tetap 200 pohon, 53 fitur, split kronologis, dan seed 42. Parameter dipilih pada Validation; metrik Test hanya dihitung setelah pemilihan untuk serah terima ke Jalur C. Angka hasil pada bagian sebelumnya tetap merujuk artefak bersama.
+Pembahasan dan pemeriksaan hasil tersedia di [notebooks/master_dst_forecasting_pipeline.ipynb](notebooks/master_dst_forecasting_pipeline.ipynb) (Bagian 3) dan [laporan Jalur B](docs/Laporan_Jalur_B_Najwan.md). Notebook menjalankan eksperimen jika belum ada hasil lengkap; jika sudah tersedia, hasil dibaca kembali. Grid tetap 48 percobaan (16 kombinasi pada h=1,3,6), model final RF tetap 200 pohon, 53 fitur, split kronologis, dan seed 42. Parameter dipilih pada Validation; metrik Test hanya dihitung setelah pemilihan untuk serah terima ke Jalur C. Angka hasil pada bagian sebelumnya tetap merujuk artefak bersama.
 
 Reproduksi mempertahankan preprocessing asli milik Jalur A. Interpolasi linear internal dapat memakai observasi setelah waktu asal prediksi, dan `limit=6` dapat mengisi sebagian celah yang totalnya lebih panjang. Karena itu, keberhasilan reproduksi tidak membuktikan kausalitas operasional. Audit waktu juga mengikuti kode asli: median lima pengulangan pada batch Test penuh dinormalisasi per 1.000 sampel; pengukuran Persistence hanya mengembalikan array tersedia. Waktu dari eksekusi baru dicatat terpisah dari angka proposal.
 
@@ -135,4 +135,4 @@ python scripts/run_jalur_c.py
 
 Hasil ditempatkan di `artifacts/jalur_c/`: metrik Global/Storm-Only/Berstrata Test, Block Bootstrap 95% CI, 25 episode badai, studi kasus Mei & Oktober 2024, delapan grafik 300 DPI, salinan prediksi berindeks waktu, `reference_comparison.csv`, serta `run_summary.json` berisi invariant, versi pustaka, dan pemeriksaan SHA-256 berkas bersama. Direktori hasil yang sudah ada tidak ditimpa; untuk eksekusi baru gunakan `python scripts/run_jalur_c.py --output-dir artifacts/jalur_c_ulangan`, dan arahkan `--predictions-dir` bila prediksi serah terima berada di lokasi lain.
 
-Pembahasan dan pemeriksaan hasil tersedia di [notebooks/01_master_dst_forecasting_pipeline.ipynb](notebooks/01_master_dst_forecasting_pipeline.ipynb) (Bagian 4 & 7) dan [laporan Jalur C](docs/Laporan_Jalur_C_Irfan.md). Notebook menjalankan evaluasi jika ringkasan belum tersedia; jika sudah tersedia, hasil dibaca kembali. Protokol tetap 25 episode Storm-Only (`Dst <= -75 nT` ±24 jam), strata Gonzalez dan rezim Extreme (`< -234 nT`, 33 jam), serta Block Bootstrap 24 jam dengan 1.000 resampel dan seed 42. Parameter model tidak disentuh karena seluruhnya merupakan hasil serah terima Jalur B.
+Pembahasan dan pemeriksaan hasil tersedia di [notebooks/master_dst_forecasting_pipeline.ipynb](notebooks/master_dst_forecasting_pipeline.ipynb) (Bagian 4 & 7) dan [laporan Jalur C](docs/Laporan_Jalur_C_Irfan.md). Notebook menjalankan evaluasi jika ringkasan belum tersedia; jika sudah tersedia, hasil dibaca kembali. Protokol tetap 25 episode Storm-Only (`Dst <= -75 nT` ±24 jam), strata Gonzalez dan rezim Extreme (`< -234 nT`, 33 jam), serta Block Bootstrap 24 jam dengan 1.000 resampel dan seed 42. Parameter model tidak disentuh karena seluruhnya merupakan hasil serah terima Jalur B.

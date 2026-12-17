@@ -149,7 +149,7 @@ KA_UAS/
 │   ├── run_pipeline.py           # Eksekusi end-to-end pipeline regresi Dst 1-6 jam
 │   └── build_docs.py             # Generator Proposal & Pembagian Tugas (.docx + .pdf via Word COM)
 ├── notebooks/
-│   └── 01_master_dst_forecasting_pipeline.ipynb  # Notebook master tereksekusi penuh (0 galat)
+│   └── master_dst_forecasting_pipeline.ipynb  # Notebook master tereksekusi penuh (0 galat)
 ├── artifacts/
 │   ├── tables/               # 18 berkas CSV hasil audit, EDA, VIF, metrik, Bootstrap CI, & ablasi
 │   ├── figures/              # 8 berkas PNG resolusi 300 DPI (fig01 s.d. fig08)

@@ -103,7 +103,7 @@ Untuk eksekusi berikutnya gunakan direktori baru:
 python scripts/run_jalur_b.py --output-dir artifacts/jalur_b_ulangan
 ```
 
-Notebook [01_master_dst_forecasting_pipeline.ipynb](../notebooks/01_master_dst_forecasting_pipeline.ipynb) (Bagian 3) menjalankan eksperimen jika belum tersedia ringkasan lengkap, atau membaca hasil yang sudah ada. Direktori baru yang belum selesai memerlukan pemeriksaan sebelum eksekusi ulang; gunakan direktori lain agar hasil parsial tetap tersimpan.
+Notebook [master_dst_forecasting_pipeline.ipynb](../notebooks/master_dst_forecasting_pipeline.ipynb) (Bagian 3) menjalankan eksperimen jika belum tersedia ringkasan lengkap, atau membaca hasil yang sudah ada. Direktori baru yang belum selesai memerlukan pemeriksaan sebelum eksekusi ulang; gunakan direktori lain agar hasil parsial tetap tersimpan.
 
 | Luaran di `artifacts/jalur_b/` | Kegunaan |
 |---|---|

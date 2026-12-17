@@ -1333,7 +1333,7 @@ def bangun_docx_proposal(data_tabel: Dict[str, pd.DataFrame]) -> None:
     daftar_lampiran = [
         "1. scripts/fetch_and_parse_omni2.py dan data/kamus_data.txt: Skrip akuisisi idempoten data NASA SPDF OMNI2 (2015-2025, 96.432 baris x 22 kolom) beserta kamus spesifikasi fisik, status Final/Provisional Dst, dan 53 fitur kausal.",
         "2. src/{config,data_prep,models,evaluation,plotting}.py dan scripts/run_pipeline.py: Paket Python modular bebas kebocoran waktu untuk pembersihan, rekayasa fitur, pelatihan 3 model direct multi-horizon (h=1..6), evaluasi Global/Storm-Only/Berstrata, Block Bootstrap 95% CI, uji ablasi, dan pembuatan 8 grafik.",
-        "3. notebooks/01_master_dst_forecasting_pipeline.ipynb: Notebook master utuh gabungan Jalur A, B, dan C yang telah dieksekusi penuh tanpa galat serta menyimpan luaran di artifacts/tables/ (18 CSV), artifacts/figures/ (8 PNG), dan artifacts/models/.",
+        "3. notebooks/master_dst_forecasting_pipeline.ipynb: Notebook master utuh gabungan Jalur A, B, dan C yang telah dieksekusi penuh tanpa galat serta menyimpan luaran di artifacts/tables/ (18 CSV), artifacts/figures/ (8 PNG), dan artifacts/models/.",
         "4. docs/diagrams/ dan docs/Pembagian_Tugas_Project_Akhir_KA.{docx,pdf}: Sumber XML Draw.io dan ekspor PNG untuk Gambar 1 dan Gambar 2 serta dokumen pembagian tugas 3 jalur paralel (Jalur A, B, C).",
     ]
     sblm_l = p_lamp
